@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dhan Sakhi – Voice-First AI Financial Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Basic Styling -->
+  <style>
+    :root {
+      --bg: #f3f7ff;
+      --bg-dark: #0f172a;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --accent: #22c55e;
+      --text: #0f172a;
+      --muted: #64748b;
+      --card: #ffffff;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #e0f2fe 0, #f9fafb 50%, #eef2ff 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 18px 40px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 20%, #22c55e, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-dark);
+      color: white;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: center;
+      margin-top: 18px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      color: #020617;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #2563eb, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      max-width: 480px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: linear-gradient(120deg, #2563eb, #1d4ed8);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(37, 99, 235, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary span.icon {
+      font-size: 1.1rem;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 8px 14px;
+      border: 1px dashed #cbd5f5;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-note span {
+      font-weight: 600;
+      color: #16a34a;
+    }
+
+    /* Hero Right: Chat Card */
+    .hero-card {
+      background: linear-gradient(145deg, #020617, #0f172a);
+      border-radius: 26px;
+      padding: 18px 16px 16px;
+      color: white;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent),
+                  radial-gradient(circle at bottom right, rgba(74, 222, 128, 0.18), transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .bot-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bot-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #22c55e, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .chat-window {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      padding: 10px;
+      height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .msg {
+      display: inline-flex;
+      max-width: 100%;
+      font-size: 0.8rem;
+      padding: 7px 9px;
+      border-radius: 14px;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(15, 118, 110, 0.2);
+      border: 1px solid rgba(45, 212, 191, 0.50);
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+    }
+
+    .msg-label {
+      font-size: 0.68rem;
+      opacity: 0.75;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .msg strong {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .chat-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .chat-input-row input::placeholder {
+      color: #64748b;
+    }
+
+    .btn-send {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      background: rgba(56, 189, 248, 0.92);
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .btn-mic {
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.25);
+      padding: 7px 8px;
+      background: rgba(15, 23, 42, 0.95);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .card-footnote {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      color: #cbd5f5;
+      opacity: 0.8;
+    }
+
+    /* Sections */
+    .section {
+      margin: 30px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      font-size: 0.85rem;
+    }
+
+    .card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .card-tagline {
+      font-size: 0.75rem;
+      color: #16a34a;
+      margin-bottom: 4px;
+    }
+
+    .card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    /* CTA Footer */
+    .cta-section {
+      margin-top: 32px;
+      background: radial-gradient(circle at top left, #1d4ed8, #0f172a);
+      border-radius: 24px;
+      padding: 18px 16px;
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-text h2 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .cta-text p {
+      font-size: 0.85rem;
+      color: #cbd5f5;
+      max-width: 460px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 220px;
+    }
+
+    .cta-actions .btn-primary {
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.8);
+    }
+
+    .cta-note {
+      font-size: 0.75rem;
+      color: #e2e8f0;
+    }
+
+    /* Responsive */
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .nav-links {
+        font-size: 0.82rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-card {
+        margin-top: 4px;
+      }
+
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta-section {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="logo">
+        <div class="logo-icon">₹</div>
+        <div>
+          <div>Dhan Sakhi</div>
+          <div style="font-size: 0.7rem; color: var(--muted);">
+            AI Financial Saathi for Everyone
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#cta">Get early access</a>
+      </nav>
+
+      <button class="nav-cta">Join waitlist</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <!-- Left -->
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Voice-first AI for financial inclusion
+        </div>
+
+        <h1 class="hero-title">
+          Your <span class="highlight">voice-powered</span> guide for everyday money decisions.
+        </h1>
+
+        <p class="hero-subtitle">
+          Dhan Sakhi helps underserved and underbanked individuals
+          understand savings, loans, and budgeting with simple, local-language
+          conversations — no financial jargon, no app complexity.
+        </p>
+
+        <div class="hero-pills">
+          <span class="pill">🎙️ Speak in your language</span>
+          <span class="pill">📱 Works on any basic smartphone</span>
+          <span class="pill">🧠 Trusted, explainable guidance</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToCTA()">
+            <span class="icon">⚡</span>
+            Try demo / Join waitlist
+          </button>
+          <button class="btn-ghost" onclick="scrollToProblem()">
+            See how it helps → 
+          </button>
+        </div>
+
+        <p class="hero-note">
+          <span>Built for: </span>
+          Self-help groups, gig workers, first-time investors, and rural households.
+        </p>
+      </div>
+
+      <!-- Right: Chat / Voice Demo -->
+      <div class="hero-card" aria-label="AI voice financial assistant preview">
+        <div class="hero-card-inner">
+          <div class="card-header">
+            <div class="bot-id">
+              <div class="bot-avatar">DS</div>
+              <div>
+                <div style="font-size: 0.8rem; font-weight: 600;">Dhan Sakhi</div>
+                <div style="font-size: 0.68rem; opacity: 0.75;">AI Financial Assistant</div>
+              </div>
+            </div>
+            <div class="card-tag">
+              🌾 Rural & Urban Bharat
+            </div>
+          </div>
+
+          <div id="chatWindow" class="chat-window">
+            <div class="msg msg-user">
+              <span>
+                <span class="msg-label">You · Telugu</span>
+                I earn ₹20,000 per month. How much should I save?
+              </span>
+            </div>
+            <div class="msg msg-bot">
+              <span>
+                <span class="msg-label">Dhan Sakhi</span>
+                Great question! A simple rule is to start with
+                <strong>20% for savings (₹4,000)</strong>,
+                <strong>50% for needs</strong> and
+                <strong>30% for goals</strong>. I can help you plan this step-by-step.
+              </span>
+            </div>
+            <div class="msg msg-user">
+              <span>
+                <span class="msg-label">You</span>
+                I want to take a gold loan. Is it safe?
+              </span>
+            </div>
+            <div class="msg msg-bot">
+              <span>
+                <span class="msg-label">Dhan Sakhi</span>
+                I’ll explain in simple words: what a gold loan is, the
+                <strong>total interest you will pay</strong>, and
+                <strong>when it becomes risky</strong> for your family budget.
+              </span>
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <button class="btn-mic" id="micButton" type="button">
+              🎙️
+            </button>
+            <input
+              id="userInput"
+              type="text"
+              placeholder="Type your question… e.g. “Help me plan my expenses”" />
+            <button class="btn-send" type="button" onclick="sendMessage()">
+              ➤
+            </button>
+          </div>
+
+          <p class="card-footnote">
+            Demo only – real version will support multiple Indian languages
+            with voice and explainable AI, not financial advice or product selling.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / TARGET -->
+    <section id="problem" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Why we are building this</h2>
+          <p class="section-subtitle">
+            Millions of people handle money daily but don’t get access to
+            personalised guidance. Paperwork, apps, and jargon create fear,
+            confusion, and inaction.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">The reality</div>
+          <h3>Money decisions are emotional</h3>
+          <p>
+            People worry about <strong>“What if I lose my savings?”</strong> or
+            <strong>“What if loan EMI is too much?”</strong>.
+            Dhan Sakhi reduces fear by converting complex terms into
+            simple, spoken explanations.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Who we serve</div>
+          <h3>Underserved & underbanked</h3>
+          <p>
+            Rural families, self-help group members, gig workers, and first-time
+            borrowers who have <strong>phones but no formal advisor</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">The opportunity</div>
+          <h3>Make finance feel like a conversation</h3>
+          <p>
+            With voice, local language, and bite-sized answers,
+            we turn financial concepts into <strong>daily friendly chats</strong>
+            – not boring lectures.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">What Dhan Sakhi can do</h2>
+          <p class="section-subtitle">
+            Not just tips – personalised, contextual guidance based on income,
+            goals, and risk comfort, explained in plain language.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tagline">01 · Voice-first guidance</div>
+          <h3>Speak, don’t type</h3>
+          <p>
+            Ask questions in your own language. The assistant listens, understands,
+            and replies in simple phrases with examples from everyday life.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tagline">02 · Budget coaching</div>
+          <h3>Monthly money map</h3>
+          <p>
+            Get a clear split of your income into <strong>needs</strong>,
+            <strong>savings</strong>, and <strong>goals</strong>. Gentle nudges
+            when overspending happens.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tagline">03 · Loan clarity</div>
+          <h3>Understand EMI & risk</h3>
+          <p>
+            Breaks down EMI, interest, and total cost so users can compare
+            options and avoid debt traps.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tagline">04 · Goal planning</div>
+          <h3>Savings for dreams</h3>
+          <p>
+            Helps plan for small and big goals – education, two-wheeler, festivals –
+            with achievable monthly targets.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tagline">05 · Simple experiments</div>
+          <h3>What-if scenarios</h3>
+          <p>
+            Users can ask “What if I save ₹1,000 more?” and see impact over months
+            in simple, visual language.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tagline">06 · Trusted guardrails</div>
+          <h3>No selling, only education</h3>
+          <p>
+            The assistant is designed as an <strong>educator, not a seller</strong> –
+            to build trust in financial decisions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">How it works (simple flow)</h2>
+          <p class="section-subtitle">
+            Users don’t need a laptop, English, or financial background.
+            Just a basic smartphone and curiosity.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">Step 1</div>
+          <h3>Start with your voice</h3>
+          <p>
+            Open WhatsApp / app and tap the mic. Say your question:
+            “I get ₹15,000 per month – how do I manage it?”
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Step 2</div>
+          <h3>AI understands your context</h3>
+          <p>
+            The system captures income, dependents, basic expenses & goals.
+            It then creates a personalised “money map”.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-label">Step 3</div>
+          <h3>Friendly, actionable guidance</h3>
+          <p>
+            Instead of big reports, it gives very small actions:
+            “This month, try saving ₹500 more. Here’s how.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / CONTACT -->
+    <section id="cta" class="cta-section">
+      <div class="cta-text">
+        <h2>Building Dhan Sakhi with the people who need it most.</h2>
+        <p>
+          We are collaborating with colleges, SHGs, NBFCs, and community
+          organisations to pilot this with real users. Join us if you want to
+          improve financial confidence, not just app downloads.
+        </p>
+      </div>
+
+      <div class="cta-actions">
+        <button class="btn-primary">
+          <span class="icon">💌</span>
+          Join early access / pilot
+        </button>
+        <div class="cta-note">
+          Share your email or organisation details in your message.
+          We will use this only to contact you about Dhan Sakhi.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Simple JS for demo chat -->
+  <script>
+    const chatWindow = document.getElementById("chatWindow");
+    const userInput = document.getElementById("userInput");
+    const micButton = document.getElementById("micButton");
+
+    function addMessage(text, sender = "user") {
+      const msg = document.createElement("div");
+      msg.className = "msg " + (sender === "user" ? "msg-user" : "msg-bot");
+
+      const span = document.createElement("span");
+      const label = document.createElement("span");
+      label.className = "msg-label";
+      label.textContent = sender === "user" ? "You" : "Dhan Sakhi";
+
+      span.appendChild(label);
+      span.appendChild(document.createTextNode(" " + text));
+
+      msg.appendChild(span);
+      chatWindow.appendChild(msg);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      userInput.value = "";
+
+      // Simple demo response (this is NOT real financial advice)
+      const demoReply =
+        "Thanks for sharing. As your AI financial saathi, I would first understand your income, fixed expenses, and goals. " +
+        "Then I’ll suggest a simple budget and small actions you can start from this month. (Demo response)";
+      setTimeout(() => addMessage(demoReply, "bot"), 600);
+    }
+
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+
+    micButton.addEventListener("click", () => {
+      alert(
+        "Voice demo placeholder.\n\nIn the real version, this button will let users speak in their language and get answers back in audio/text."
+      );
+    });
+
+    function scrollToCTA() {
+      document.getElementById("cta").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToProblem() {
+      document.getElementById("problem").scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
